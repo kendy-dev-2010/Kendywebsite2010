@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KyawArea2010 Game Store</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d18;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:20px;background:#101a2b}
+.logo{font-size:25px;font-weight:bold;color:#00e5ff}
+.logo span{color:white}
+header p{font-size:11px;color:#9cacc1;margin-top:7px}
+.hero{text-align:center;padding:45px 15px;background:linear-gradient(135deg,#10223e,#07516b,#091426)}
+.hero h1{font-size:30px;margin-bottom:12px}
+.hero h1 span{color:#00e5ff}
+.hero p{color:#c2d4e8;line-height:1.7}
+.search{max-width:500px;margin:22px auto 0}
+.search input{width:100%;padding:15px;border-radius:12px;border:1px solid #00e5ff;background:#101a2b;color:white;font-size:15px}
+.container{max-width:1100px;margin:auto;padding:25px 15px}
+.heading{font-size:23px;margin-bottom:18px}
+.heading span{color:#00e5ff}
+.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:15px;margin-bottom:25px}
+.categories button{flex-shrink:0;padding:11px 18px;border-radius:25px;background:#17253a;color:white;border:1px solid #34435c}
+.categories button.active{background:#00cce5;color:#07111e}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.game-card{background:#121e31;border:1px solid #293b55;border-radius:15px;overflow:hidden}
+.game-art{height:125px;display:flex;align-items:center;justify-content:center;font-size:65px}
+.ml{background:linear-gradient(135deg,#193f75,#00a8c9)}
+.pubg{background:linear-gradient(135deg,#79512b,#202020)}
+.mc{background:linear-gradient(135deg,#396b42,#172b20)}
+.subway{background:linear-gradient(135deg,#285c94,#13a9b4)}
+.candy{background:linear-gradient(135deg,#b62d75,#542b9b)}
+.sudoku{background:linear-gradient(135deg,#384e86,#171d35)}
+.game-info{padding:13px}
+.game-info h3{font-size:15px;margin-bottom:9px}
+.tag{color:#00e5ff;font-size:11px;display:block;margin-bottom:12px}
+.game-info p{font-size:12px;color:#a8b7ca;line-height:1.5;min-height:36px;margin-bottom:13px}
+.download{display:block;text-align:center;padding:12px 4px;border-radius:8px;background:#00cce5;color:#061321;text-decoration:none;font-weight:bold;font-size:12px}
+.download:active{opacity:.7}
+.empty{display:none;text-align:center;padding:30px;grid-column:1/-1;color:#a8b7ca}
+.note{margin-top:25px;padding:15px;background:#101a2b;border-radius:12px;color:#a8b7ca;font-size:12px;line-height:1.8}
+footer{text-align:center;padding:25px;background:#101a2b;color:#9cacc1;font-size:12px;line-height:2;margin-top:25px}
+footer strong{color:#00e5ff;font-size:18px}
+@media(min-width:650px){.game-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:950px){.game-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">KYAW<span>AREA2010</span></div>
+<p>ANDROID GAME STORE</p>
+</header>
+
+<section class="hero">
+<h1>WELCOME TO <span>GAME STORE</span></h1>
+<p>Find Your Favorite Android Games<br>Search • Explore • Download</p>
+<div class="search">
+<input id="search" placeholder="🔍 Search games..." oninput="filterGames()">
+</div>
+</section>
+
+<main class="container">
+
+<h2 class="heading">GAME <span>CATEGORIES</span></h2>
+
+<div class="categories">
+<button class="active" onclick="setCategory('All',this)">All Games</button>
+<button onclick="setCategory('Battle',this)">Battle</button>
+<button onclick="setCategory('Adventure',this)">Adventure</button>
+<button onclick="setCategory('Runner',this)">Runner</button>
+<button onclick="setCategory('Puzzle',this)">Puzzle</button>
+<button onclick="setCategory('Brain',this)">Brain</button>
+</div>
+
+<h2 class="heading">POPULAR <span>GAMES</span></h2>
+
+<div class="game-grid">
+
+<article class="game-card" data-category="Battle">
+<div class="game-art ml">⚔️</div>
+<div class="game-info">
+<h3>Mobile Legends</h3>
+<span class="tag">BATTLE • MOBA</span>
+<p>5v5 Multiplayer Battle Game.</p>
+<a class="download" href="https://play.google.com/store/apps/details?id=com.mobile.legends" target="_blank">↓ DOWNLOAD</a>
+</div>
+</article>
+
+<article class="game-card" data-category="Battle">
+<div class="game-art pubg">🎮</div>
+<div class="game-info">
+<h3>PUBG MOBILE</h3>
+<span class="tag">BATTLE • ACTION</span>
+<p>Popular multiplayer battle royale game.</p>
+<a class="download" href="https://play.google.com/store/apps/details?id=com.tencent.ig" target="_blank">↓ DOWNLOAD</a>
+</div>
+</article>
+
+<article class="game-card" data-category="Adventure">
+<div class="game-art mc">🧱</div>
+<div class="game-info">
+<h3>Minecraft</h3>
+<span class="tag">ADVENTURE • SANDBOX</span>
+<p>Build, craft and explore your own world.</p>
+<a class="download" href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" target="_blank">↓ DOWNLOAD</a>
+</div>
+</article>
+
+<article class="game-card" data-category="Runner">
+<div class="game-art subway">🏃</div>
+<div class="game-info">
+<h3>Subway Surfers</h3>
+<span class="tag">RUNNER GAME</span>
+<p>Enjoy an endless running adventure.</p>
+<a class="download" href="https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf" target="_blank">↓ DOWNLOAD</a>
+</div>
+</article>
+
+<article class="game-card" data-category="Puzzle">
+<div class="game-art candy">🍬</div>
+<div class="game-info">
+<h3>Candy Crush Saga</h3>
+<span class="tag">PUZZLE GAME</span>
+<p>Match colorful candies and solve puzzles.</p>
+<a class="download" href="https://play.google.com/store/apps/details?id=com.king.candycrushsaga" target="_blank">↓ DOWNLOAD</a>
+</div>
+</article>
+
+<article class="game-card" data-category="Brain">
+<div class="game-art sudoku">🔢</div>
+<div class="game-info">
+<h3>Sudoku.com</h3>
+<span class="tag">BRAIN GAME</span>
+<p>Challenge your mind with number puzzles.</p>
+<a class="download" href="https://play.google.com/store/apps/details?id=com.easybrain.sudoku.android" target="_blank">↓ DOWNLOAD</a>
+</div>
+</article>
+
+<div class="empty" id="empty">No games found!</div>
+
+</div>
+
+<div class="note">
+<strong>DOWNLOAD INFORMATION</strong><br>
+Download buttons open official Google Play pages.
+Some games may be paid or unavailable in certain regions.
+</div>
+
+</main>
+
+<footer>
+<strong>KYAWAREA2010</strong><br>
+Your Android Game Store<br>
+© 2026 KyawArea2010. All Rights Reserved.
+</footer>
+
+<script>
+let selectedCategory="All";
+
+function setCategory(category,button){
+selectedCategory=category;
+document.querySelectorAll(".categories button").forEach(btn=>{
+btn.classList.remove("active");
+});
+button.classList.add("active");
+filterGames();
+}
+
+function filterGames(){
+let search=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll(".game-card");
+let count=0;
+
+cards.forEach(card=>{
+let name=card.innerText.toLowerCase();
+let category=card.dataset.category;
+
+let matchName=name.includes(search);
+let matchCategory=selectedCategory==="All" || category===selectedCategory;
+
+if(matchName && matchCategory){
+card.style.display="block";
+count++;
+}else{
+card.style.display="none";
+}
+});
+
+document.getElementById("empty").style.display=count===0?"block":"none";
+}
+</script>
+
+</body>
+</html>
